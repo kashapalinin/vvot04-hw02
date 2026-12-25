@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Все задачи{% endblock %}
+{% block main %}
+<div class="toolbar"><h1>Все задачи</h1><a class="refresh" href="/jobs">↻ &nbsp;Обновить</a></div>
+<p class="subtitle">Время московское. Обновите страницу, чтобы проверить статус.</p>
+{% for j in jobs %}
+<article id="{{j.id}}" data-status="{{j.status}}">
+  <div class="meta"><time datetime="{{j.created}}">{{j.created|msk}}</time><code>ID {{j.id}}</code></div>
+  <div class="row"><h2>{{j.title}}</h2><span class="badge {{j.status}}">{{statuses[j.status]}}</span></div>
+  <div class="row">
+    {% if is_disk_url(j.url) %}<a class="source" href="{{j.url}}" target="_blank" rel="noopener noreferrer">{{j.url}}</a>
+    {% else %}<span class="source">{{j.url}}</span>{% endif %}
+    {% if j.status == 'done' %}<a class="pdf" href="/pdf/{{j.id}}" download>↓ &nbsp;Скачать PDF</a>{% endif %}
+  </div>
+  {% if j.status == 'error' %}<p role="alert">{{j.error}}</p>{% endif %}
+</article>
+{% else %}
+<section class="empty"><h2>Задач пока нет</h2><a href="/">Добавить первую лекцию →</a></section>
+{% endfor %}
+{% endblock %}

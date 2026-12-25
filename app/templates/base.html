@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Новая лекция{% endblock %} · Конспект</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="/"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#10624f"/><path d="M10 12h8q3 0 3 4v16q0-4-4-4h-7zm22 0h-7q-4 0-4 4v16q0-4 4-4h7z" fill="#eaf7ed"/><path d="M21 14v16" stroke="#10624f" stroke-width="1.5"/></svg>Конспект</a>
+  <a href="/" {{'aria-current=page' if request.path=='/'}}>Новая лекция</a>
+  <a href="/jobs" {{'aria-current=page' if request.path=='/jobs'}}>Все задачи</a>
+</nav></header>
+<main>{% block main %}{% endblock %}</main>
+</body></html>

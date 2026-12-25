@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="create">
+  <div class="intro">
+    <div class="eyebrow">ВИДЕО &nbsp; → &nbsp; PDF</div>
+    <h1>Конспект <br>по записи <br><em>лекции</em></h1>
+    <p>Распознаем речь, выделим основные мысли и соберём их в один документ.</p>
+    <svg class="wave" viewBox="0 0 340 66" aria-hidden="true">
+      {% for n in [7,15,23,11,19,33,49,26,38,53,64,43,32,14,9,16,30,39,22,18,33,45,20,8,14,31,17,9,5] %}<rect x="{{loop.index0*9+2}}" y="{{33-n/2}}" width="4" height="{{n}}" rx="2"/>{% endfor %}
+      <path d="M275 33h14l-6-6m6 6-6 6M304 12h18l12 12v30h-30zM322 12v12h12m-23 10h16m-16 7h12" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <form method="post" action="/">
+    <h2>Новая лекция</h2>
+    {% if error %}<p role="alert">{{error}}</p>{% endif %}
+    <label for="title">Название лекции</label>
+    <input required id="title" name="title" value="{{title}}" placeholder="Например, ВвОТ: Лекция № 1" autocomplete="off">
+    <label for="url">Ссылка на видео</label>
+    <input required id="url" name="url" value="{{url}}" inputmode="url" placeholder="https://disk.yandex.ru/i/…" aria-describedby="hint">
+    <small id="hint">Публичная ссылка на MP4 с Яндекс Диска, до 3 ГиБ</small>
+    <button>Создать конспект <span>→</span></button>
+    <small class="notice">Название, ссылка и PDF будут видны всем посетителям в списке задач.</small>
+  </form>
+</section>
+{% endblock %}

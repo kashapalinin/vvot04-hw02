@@ -1,0 +1,74 @@
+@font-face{font-family:Golos;src:url(Golos-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Golos;src:url(Golos-700.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#172e29;--green:#10624f;--muted:#586965;--line:#dce4df}
+body{margin:0;color:var(--ink);background:#f5f7f2;font:16px/1.5 Golos,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,main{max-width:1080px;padding:0 40px;margin:auto}
+nav,.brand,.row,.toolbar,.meta,button{display:flex;align-items:center}
+nav{height:80px;gap:32px}
+a{color:var(--green);text-underline-offset:4px}
+nav a{text-decoration:none;font-size:15px;color:var(--muted)}
+nav a[aria-current]{color:var(--green);box-shadow:0 2px var(--green);padding:6px 0}
+.brand{margin-right:auto;gap:12px;color:var(--ink);font-weight:700;font-size:24px;letter-spacing:-.8px}
+.brand svg{width:38px}
+main{padding-top:60px;padding-bottom:72px}
+.create{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:7%;min-height:min(610px,72vh)}
+h1,h2,p{margin:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--green)}
+h1{font-size:46px;line-height:1.04;letter-spacing:-1.6px}
+.intro h1{font-size:clamp(48px,5.4vw,70px);letter-spacing:-3px;margin:17px 0 23px}
+em{color:var(--green);font-style:normal}
+.intro p{font-size:19px;color:var(--muted);max-width:370px}
+.wave{fill:#4a9779;color:var(--green);max-width:295px;margin-top:35px}
+form,article,.empty{background:white;border:1px solid var(--line);border-radius:22px}
+form{padding:40px;box-shadow:0 14px 40px #173a2e08}
+h2{font-size:26px;letter-spacing:-.8px;line-height:1.3}
+label{display:block;font-size:15px;margin:24px 0 8px;font-weight:700}
+input,button,.refresh,.pdf{border-radius:10px;font:inherit}
+input,button{padding:14px 16px;width:100%}
+input{color:inherit;border:1px solid #becdc6}
+input::placeholder{color:#717e7a}
+:focus-visible{outline:3px solid #6fae97;outline-offset:3px}
+small,.meta,.subtitle{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+button,.pdf{background:var(--green);color:white;border:0;cursor:pointer;font-weight:700}
+button{margin-top:30px;justify-content:space-between;padding:15px 20px}
+button span{font-size:23px;line-height:1}
+button:hover,.pdf:hover{background:#094636}
+.notice{margin-top:16px;text-align:center}
+.toolbar,.row,.meta{justify-content:space-between;gap:16px}
+.refresh,.pdf{display:inline-block;padding:10px 15px;text-decoration:none;white-space:nowrap;font-size:14px}
+.refresh{border:1px solid #aebfb7;background:white}
+.subtitle{margin:12px 0 30px;font-size:15px}
+article{margin-top:16px;padding:24px 30px;border-radius:16px}
+article:target{border-color:#6fae97}
+.meta{display:flex;margin:0 0 14px}
+code{font-size:12px}
+.row+.row{margin-top:10px}
+article h2{font-size:21px;letter-spacing:-.4px;overflow-wrap:anywhere;min-width:0}
+.badge{font-size:13px;white-space:nowrap;padding:5px 12px;border-radius:100px}
+.queued{background:#edf0f3;color:#4f5c69}
+.working{background:#fff2cb;color:#785002}
+.done{background:#e2f5e9;color:#076143}
+.error{background:#fcece6;color:#a13829}
+.source{overflow-wrap:anywhere;font-size:15px}
+[role=alert]{color:#a13829;margin-top:16px;font-size:15px}
+.empty{text-align:center;padding:64px 14px}
+.empty h2{margin-bottom:20px}
+@media(max-width:800px){
+ nav,main{padding-left:22px;padding-right:22px}
+ .create{grid-template-columns:1fr;gap:24px;max-width:520px;margin:auto}
+ .intro h1{font-size:44px;letter-spacing:-2px;margin:10px 0 14px}
+ .intro h1 br{display:none}.intro h1 br:after{content:" "}
+ .intro p{font-size:16px;max-width:100%}
+ .wave{display:none}main{padding-top:34px}
+ form,article{padding:23px}
+}
+@media(max-width:600px){
+ nav{gap:16px;height:68px}nav a{font-size:13px}.brand{font-size:0;gap:0}
+ .brand svg{width:34px}
+ h1{font-size:32px}h2{font-size:23px}.intro h1{font-size:38px}
+ .meta,.row{flex-direction:column;align-items:flex-start;gap:8px}
+ .badge{order:-1}.meta code{font-size:10px;overflow-wrap:anywhere}.source{font-size:13px}
+ .refresh{padding:9px 10px}.pdf{margin-top:10px}.notice{font-size:12px}
+}
